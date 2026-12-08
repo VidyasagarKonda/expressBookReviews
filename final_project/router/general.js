@@ -4,6 +4,7 @@ let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
 const public_users = express.Router();
 const axios = require('axios');
+const API_URL = 'http://localhost:5000/api/books';
 
 public_users.post("/register", (req,res) => {
     const username = req.body.username;

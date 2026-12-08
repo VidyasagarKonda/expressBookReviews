@@ -3,6 +3,7 @@ const jwt = require('jsonwebtoken');
 const session = require('express-session')
 const customer_routes = require('./router/auth_users.js').authenticated;
 const genl_routes = require('./router/general.js').general;
+const books = require('./router/booksdb.js');
 
 const app = express();
 
@@ -30,9 +31,9 @@ app.use("/customer/auth/*", function auth(req,res,next){
         });
     }
 });
- app.get("/api/books", (req, res) => {
-    const books = require("./router/booksdb.js");
-    res.json(books);
+
+app.get('/api/books', (req, res) => {
+    res.status(200).json(books);
 });
 const PORT =5000;
 
