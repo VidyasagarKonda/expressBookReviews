@@ -30,7 +30,10 @@ app.use("/customer/auth/*", function auth(req,res,next){
         });
     }
 });
- 
+ app.get("/api/books", (req, res) => {
+    const books = require("./router/booksdb.js");
+    res.json(books);
+});
 const PORT =5000;
 
 app.use("/customer", customer_routes);
